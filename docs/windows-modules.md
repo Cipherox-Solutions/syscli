@@ -2,7 +2,7 @@
 
 Each section is one file in `windows_config/modules/`. **Revert** says what `syscli win revert only=<name>` does.
 
-"Default" is the state in `windows.config.json`. See each module file for the exact registry paths.
+"On" or "off" is the state in the example `windows.config.json`. The modules that remove apps, decrypt drives or need values for one machine (drives, RAM, folders) ship off: check their settings, then turn them on with `syscli win enable <name>`. See each module file for the exact registry paths.
 
 ## Search and keyboard
 
@@ -28,7 +28,7 @@ Print Screen no longer opens Snipping Tool, so Lightshot can use it. It doesn't 
 Removes the Recent section, recommendations, account notifications and the phone panel. It can't remove pins: those mostly vanish when `remove_bloatware` removes the apps, and the rest are unpinned by hand.
 - Revert: restores the values.
 
-### win_key_command_palette (on)
+### win_key_command_palette (off)
 Pressing Win on its own opens PowerToys Command Palette instead of Start. Win+E, Win+R, Win+L and the other Win shortcuts still work.
 - Windows lets no app bind the Win key alone, so the module writes a small AutoHotkey v2 script to the Startup folder (`cx_syscli_win_key_command_palette.ahk`) and starts it.
 - `palette_hotkey`: Command Palette's activation shortcut, in AutoHotkey syntax. Its default, Win+Alt+Space, is `#!{Space}`; change both together.
@@ -58,14 +58,14 @@ Turns off silent app installs, suggested apps, tips, the advertising ID, sync pr
 
 ## Apps
 
-### remove_bloatware (on)
+### remove_bloatware (off)
 Uninstalls the Store apps in its `packages` list for all users. Edit the list to choose.
 - Also removes them for future accounts where the machine allows it. On the original machine DISM is denied, so it warns and new accounts may still get these apps.
 - One failed app doesn't stop the rest.
 - Not on the list, so kept: Store, Notepad, Terminal, Calculator, Photos, Paint, Snipping Tool, Teams, WhatsApp.
 - Revert: nothing returns automatically. Reinstall from the Store.
 
-### remove_edge (on)
+### remove_edge (off)
 Uninstalls Edge if present, removes its shortcuts, and blocks it from reinstalling through two EdgeUpdate settings. **Keeps WebView2**, because other apps need it to run.
 - On a new machine, `syscli win apply` or the installer runs this with no extra steps.
 - Uses a known workaround for Edge's refusal to uninstall outside the EEA. It isn't tested here, because Edge was already gone.
@@ -117,19 +117,19 @@ Turns off Game Bar capture and background recording.
 
 See [page-file.md](page-file.md) for how these three work together, and why.
 
-### page_file (on)
+### page_file (off)
 Sets fixed page files from `files`. Needs a reboot. Warns if Windows is on a temporary page file.
 - Revert: returns the page file to Windows-managed.
 
-### page_file_at_startup (on)
+### page_file_at_startup (off)
 Installs the startup task `cx_syscli_page_files`.
 - Revert: removes the task.
 
-### page_file_encryption (on)
+### page_file_encryption (off)
 Encrypts page file contents with a key discarded at each boot. Only checked when elevated.
 - Revert: restores the setting.
 
-### bitlocker_off_drives (on, drive E)
+### bitlocker_off_drives (off)
 Decrypts the drives in `drives`. **The files on those drives stop being encrypted.**
 - Revert: does not re-encrypt. Use `manage-bde -on E:`.
 
@@ -139,7 +139,7 @@ Decrypts the drives in `drives`. **The files on those drives stop being encrypte
 Turns on long file paths and Developer Mode. Needs a reboot.
 - Revert: restores the values.
 
-### wsl_limits (on)
+### wsl_limits (off)
 Sets four values in `%USERPROFILE%\.wslconfig` and keeps everything else, including your comments:
 
 | Setting | `.wslconfig` key | Means |
@@ -152,8 +152,8 @@ Sets four values in `%USERPROFILE%\.wslconfig` and keeps everything else, includ
 Run `wsl --shutdown` to use new values; this stops Docker for a moment.
 - Revert: restores the original file.
 
-### docker_config (on)
+### docker_config (off)
 Sets the fields under `desktop` in Docker Desktop's `settings-store.json`, and those under `daemon` in `.docker/daemon.json`. Other fields are kept.
-- Currently: Docker AI off, autostart off, the VM on drive D, 20 GB build cache.
+- The example settings: Docker AI off, autostart off, the VM on drive D, 20 GB build cache.
 - Restart Docker Desktop to use it.
 - Revert: restores the original files.

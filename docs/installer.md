@@ -21,9 +21,7 @@ A failed step doesn't stop the rest. Failures are listed at the end and the exit
 
 ## The package list
 
-`packages.config.json` is a set of named groups:
-
-See [packages.md](packages.md) for the format and sources.
+`packages.config.json` is a set of named groups, each installed or skipped as a whole. See [packages.md](packages.md) for the format and sources.
 
 ## Order and restarts
 

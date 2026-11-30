@@ -4,7 +4,7 @@ What is not built, not tested or not managed. Remove a line when it's done.
 
 ## Not built
 
-- **Only three tools:** other repos aren't in `tools.config.json` yet.
+- **One example tool:** `tools.config.json` ships with `local_domains` only; add your own repos.
 - **CI for the PowerShell tests:** they need a Windows runner; CI runs the PHP checks only.
 - **Removing PATH entries from config:** entries can only be added.
 - **`cipherox/phpcli` is not on Packagist yet:** Composer fetches it from its public GitHub repo, listed in `composer.json`. GitHub limits anonymous API calls, so many installs in an hour can make Composer ask for a token.

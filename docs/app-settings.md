@@ -14,9 +14,9 @@ Keeps app settings in git, so a new machine gets them too.
 
 The key is the file's name in the repo, and `path` is where it lives on a machine.
 
-## What's managed
+## What it can manage
 
-Claude Code `settings.json` and `CLAUDE.md`, `.gitconfig`, `.npmrc`, `.aws/config`, VS Code settings, Sublime Text preferences, Windows Terminal settings, PowerToys general settings.
+Any settings file at a fixed path. The example config lists none, so nothing is overwritten until you add your own. Typical ones: Claude Code `settings.json` and `CLAUDE.md`, `.gitconfig`, `.npmrc`, `.aws/config`, VS Code settings, Sublime Text preferences, Windows Terminal settings, PowerToys general settings.
 
 PowerToys keeps each utility's settings in its own folder. Only the general file is managed.
 

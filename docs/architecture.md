@@ -2,18 +2,19 @@
 
 ## The layers
 
-```mermaid
-flowchart TD
-  U[You] --> B[syscli.bat]
-  B --> C[cli: PHP entry point]
-  C --> D[src/Command/NameCommand.php]
-  D --> H[src/PowerShellScriptRunner.php]
-  H --> P[PowerShell script in *_config]
-  P --> J[JSON config + .local overrides]
-  P --> L[windows_config/lib/common.ps1]
-  L --> W[Registry, services, tasks, files]
-  I[win_installer/setup.bat] --> S[setup-source.ps1]
-  S --> P
+```text
+you ──▶ syscli.bat ──▶ cli (PHP) ──▶ src/Command/<Name>Command.php
+                                          │
+                                          ▼
+                              src/PowerShellScriptRunner.php
+                                          │
+                                          ▼
+                     PowerShell script in *_config ──▶ windows_config/lib/common.ps1
+                          │                                      │
+                          ▼                                      ▼
+            *.config.json + .local overrides     registry, services, tasks, files
+
+win_installer/setup.bat ──▶ setup-source.ps1 ──▶ the same PowerShell scripts
 ```
 
 - **PHP commands** parse arguments and edit JSON. They hold no Windows logic. They are built on phpcli (`cipherox/phpcli`), which parses the command line, asks for missing arguments and generates the help.

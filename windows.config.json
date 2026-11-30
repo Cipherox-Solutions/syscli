@@ -1,0 +1,78 @@
+{
+    "restore_point": true,
+    "modules": {
+        "web_search_off": { "enabled": true },
+        "print_screen_no_snipping": { "enabled": true },
+        "bitlocker_off_drives": { "enabled": false, "drives": ["D"] },
+        "page_file": {
+            "enabled": false,
+            "files": [
+                { "drive": "D", "initial_mb": 16384, "max_mb": 24576 },
+                { "drive": "C", "initial_mb": 2048, "max_mb": 2048 }
+            ]
+        },
+        "page_file_at_startup": { "enabled": false },
+        "page_file_encryption": { "enabled": false },
+        "performance_options": {
+            "enabled": true,
+            "menu_show_delay_ms": 0,
+            "processor_priority_separation": 2
+        },
+        "taskbar_layout": { "enabled": true },
+        "start_menu_cleanup": { "enabled": true },
+        "win_key_command_palette": { "enabled": false, "palette_hotkey": "#!{Space}" },
+        "ai_features_off": { "enabled": true },
+        "telemetry_off": { "enabled": true },
+        "ads_and_suggestions_off": { "enabled": true },
+        "remove_bloatware": {
+            "enabled": false,
+            "packages": [
+                "Clipchamp.Clipchamp",
+                "Microsoft.BingNews",
+                "Microsoft.BingWeather",
+                "Microsoft.GamingApp",
+                "Microsoft.GetHelp",
+                "Microsoft.MicrosoftSolitaireCollection",
+                "Microsoft.People",
+                "Microsoft.WindowsFeedbackHub",
+                "Microsoft.WindowsMaps",
+                "Microsoft.ZuneMusic",
+                "Microsoft.ZuneVideo"
+            ]
+        },
+        "remove_edge": { "enabled": false },
+        "remove_onedrive": { "enabled": false },
+        "file_explorer_preferences": { "enabled": true },
+        "classic_context_menu": { "enabled": true },
+        "alternative_file_manager": {
+            "enabled": false,
+            "choco_package": "explorerplusplus",
+            "executable_name": "Explorer++.exe"
+        },
+        "fast_startup_off": { "enabled": true },
+        "game_dvr_off": { "enabled": true },
+        "developer_settings": { "enabled": true },
+        "startup_cleanup": {
+            "enabled": true,
+            "remove_name_patterns": ["MicrosoftEdgeAutoLaunch_*"]
+        },
+        "wsl_limits": {
+            "enabled": false,
+            "memory": "8GB",
+            "localhost_forwarding": "false",
+            "swap_file": "C:\\\\wsl\\\\swap.vhdx",
+            "auto_memory_reclaim": "dropCache"
+        },
+        "docker_config": {
+            "enabled": false,
+            "desktop": {
+                "AutoStart": false,
+                "CustomWslDistroDir": "C:\\DockerDesktopWSL",
+                "EnableDockerAI": false
+            },
+            "daemon": {
+                "builder": { "gc": { "defaultKeepStorage": "20GB", "enabled": true } }
+            }
+        }
+    }
+}

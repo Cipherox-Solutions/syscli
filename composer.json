@@ -1,0 +1,35 @@
+{
+    "name": "cipherox/syscli",
+    "description": "Rebuilds a Windows dev machine from config, and manages it afterwards from one CLI.",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.2",
+        "cipherox/phpcli": "^0.3"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/Cipherox-Solutions/phpcli" }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Syscli\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Syscli\\Tests\\": "tests/php/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "check": ["@analyse", "@test"]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

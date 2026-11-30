@@ -1,0 +1,68 @@
+{
+    "groups": {
+        "Core Dev": {
+            "default": true,
+            "packages": ["git", "github-desktop", "php", "composer", "nodejs-lts", "python", "curl", "wget", "7zip"]
+        },
+        "Cloud and service CLIs": {
+            "default": true,
+            "packages": ["awscli", "winget:GitHub.cli", "winget:Render.CLI", "npm:cf", "npm:clerk", "npm:neon", "npm:@mailgun/cli", "pip:cfn-lint"]
+        },
+        "AI CLIs": {
+            "default": true,
+            "packages": ["winget:Anthropic.Claude", "npm:@anthropic-ai/claude-code", "npm:@google/gemini-cli", "npm:@agentclientprotocol/codex-acp", "npm:opencode-ai", "npm:@openrouter/cli", "npm:codebase-memory-mcp"]
+        },
+        "Node tools": {
+            "default": true,
+            "packages": ["npm:yarn", "npm:pnpm", "npm:nodemon", "npm:pm2", "npm:eslint", "npm:prettier"]
+        },
+        "PHP tools": {
+            "default": true,
+            "packages": ["composer:laravel/installer", "composer:squizlabs/php_codesniffer"]
+        },
+        "Native build tools": {
+            "default": true,
+            "packages": ["winget:Rustlang.Rustup", "visualstudio2026buildtools", "visualstudio2026-workload-vctools"]
+        },
+        "Editors": {
+            "default": true,
+            "packages": ["vscode", "sublimetext4", "notepadplusplus", "vscode:github.copilot-chat"]
+        },
+        "Browsers": {
+            "default": true,
+            "packages": ["winget:Google.Chrome|Google Chrome", "firefox"]
+        },
+        "Communication": {
+            "default": true,
+            "packages": ["discord", "winget:9NKSQGP7F2NH|WhatsApp", "winget:SlackTechnologies.Slack"]
+        },
+        "API tools": {
+            "default": true,
+            "packages": ["postman", "winget:Insomnia.Insomnia"]
+        },
+        "Database clients": {
+            "default": true,
+            "packages": ["winget:Oracle.MySQLWorkbench", "mongodb-compass", "winget:PostgreSQL.pgAdmin"]
+        },
+        "Local databases": {
+            "default": true,
+            "packages": ["mysql", "memurai-developer.install"]
+        },
+        "Other native databases": {
+            "default": false,
+            "packages": ["mongodb", "postgresql"]
+        },
+        "DevOps": {
+            "default": true,
+            "packages": ["docker-desktop", "putty", "multipass", "winget:WiresharkFoundation.Wireshark"]
+        },
+        "Utilities": {
+            "default": true,
+            "packages": ["filezilla", "vlc", "powertoys", "winget:AutoHotkey.AutoHotkey", "obs-studio", "winget:Skillbrains.Lightshot", "anydesk", "winrar", "winget:KeePassXCTeam.KeePassXC"]
+        },
+        "Design": {
+            "default": true,
+            "packages": ["winget:Figma.Figma"]
+        }
+    }
+}

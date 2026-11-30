@@ -1,0 +1,5 @@
+{
+    "links": [
+        { "enabled": false, "from": "%USERPROFILE%\\.cargo", "to": "D:\\cache\\%USERNAME%\\.cargo" }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "workspace": "C:\\src",
+    "tools": {
+        "local_domains": {
+            "question": "Set up the local domain manager (somename.local goes to a container)?",
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+// syscli's entry; syscli.bat runs it. win_installer\setup.bat installs the dependencies before the first call.
+$autoloadPath = __DIR__ . '/vendor/autoload.php';
+if (!is_file($autoloadPath)) {
+    fwrite(STDERR, 'syscli: the vendor folder is missing. Run win_installer\setup.bat, or: composer install --no-dev -d "' . __DIR__ . "\"\n");
+    exit(1);
+}
+require $autoloadPath;
+
+$commandLine = $_SERVER['argv'] ?? null;
+if (!is_array($commandLine)) {
+    fwrite(STDERR, "syscli runs from the command line only.\n");
+    exit(1);
+}
+$arguments = [];
+foreach (array_slice($commandLine, 1) as $word) {
+    $arguments[] = is_string($word) ? $word : throw new RuntimeException('Command-line words must be strings.');
+}
+
+exit(Syscli\Syscli::application(__DIR__)->run($arguments));

@@ -68,3 +68,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/windows_config.tests.p
 ```
 
 `composer check` runs PHPStan and the PHP tests of the commands. The PowerShell tests use a scratch registry key and scratch files, never real settings.
+
+## License
+
+Apache-2.0
+
+---
+
+[Our open-source projects](https://cipherox.com/open-source/) · [Support our open-source work](https://cipherox.com/support/) · Made by [Cipherox](https://cipherox.com/)

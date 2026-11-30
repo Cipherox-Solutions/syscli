@@ -13,7 +13,7 @@ final class AppSettingsCommand extends ScriptActionCommand
 
     public function summary(): string
     {
-        return 'App settings kept in git, from app_settings.config.json';
+        return 'App settings kept in git, from config/app-settings.json';
     }
 
     protected function actions(): array
@@ -33,6 +33,6 @@ final class AppSettingsCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'app_settings/apply.ps1';
+        return 'scripts/app-settings/apply.ps1';
     }
 }

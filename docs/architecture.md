@@ -9,12 +9,12 @@ you ──▶ syscli.bat ──▶ cli (PHP) ──▶ src/Command/<Name>Command
                               src/PowerShellScriptRunner.php
                                           │
                                           ▼
-                     PowerShell script in *_config ──▶ windows_config/lib/common.ps1
+                     scripts/<area>/*.ps1 ──────────▶ scripts/lib/common.ps1
                           │                                      │
                           ▼                                      ▼
-            *.config.json + .local overrides     registry, services, tasks, files
+         config/<area>.json + .local overrides     registry, services, tasks, files
 
-win_installer/setup.bat ──▶ setup-source.ps1 ──▶ the same PowerShell scripts
+installer/setup.bat ──▶ setup-source.ps1 ──▶ the same PowerShell scripts
 ```
 
 - **PHP commands** parse arguments and edit JSON. They hold no Windows logic. They are built on phpcli (`cipherox/phpcli`), which parses the command line, asks for missing arguments and generates the help.
@@ -23,30 +23,36 @@ win_installer/setup.bat ──▶ setup-source.ps1 ──▶ the same PowerShell
 
 ## Repo layout
 
-| Path | What it holds |
-|---|---|
-| `syscli.bat` | launcher that runs `php cli`; this folder goes on PATH |
-| `cli` | PHP entry point: loads `vendor/` and runs the application |
-| `src/Syscli.php` | the list of commands |
-| `src/Command/` | one class per command; `ScriptActionCommand` is the base of those that hand an action to a script |
-| `src/PowerShellScriptRunner.php` | starts a PowerShell script with `-Name value` parameters |
-| `composer.json` | the PHP dependencies; `composer install --no-dev` puts them in `vendor/` |
-| `win_installer/` | `setup.bat`, `setup-source.ps1` |
-| `packages_config/` | installs packages |
-| `app_settings/` | settings script; copies are in `app_settings/files/` |
-| `*.config.json` | **every config file, in the repo root** |
-| `windows_config/run.ps1` | the Windows engine |
-| `windows_config/modules/` | one PowerShell file per feature |
-| `windows_config/lib/common.ps1` | shared helpers, used by every PowerShell script here |
-| `windows_config/lib/create_missing_page_files.ps1` | run by the page file startup task |
-| `env_config/` | applies environment variables |
-| `domains_config/` | applies domains, the proxy's compose file |
-| `tools_config/` | engine and per-tool scripts |
-| `links_config/` | applies folder links |
-| `system_config/` | `doctor`, `docker reclaim`, `startup` |
-| `tests/` | PowerShell tests against scratch registry keys and files; `tests/php/` tests the commands |
-| `docs/` | this documentation |
-| `.local/` | git-ignored: secrets, per-machine overrides, generated files |
+Three kinds of thing, each in its own folder: what you edit (`config/`), what does the work (`scripts/`), and the command line in front of it (`src/`).
+
+```text
+syscli.bat, cli        the launcher on PATH, and the PHP entry point it runs
+config/                what this machine should look like: one JSON file per area
+  app-settings/        copies of app settings files, captured from a machine
+scripts/               the PowerShell that reads config/ and changes Windows
+  lib/common.ps1       shared helpers: registry, services, tasks, backups, elevation
+  windows/             the Windows engine (run.ps1) and one file per module (modules/)
+  env/ domains/ links/ packages/ app-settings/ tools/   one folder per area, named like its config file
+  system/              doctor, startup, docker reclaim: reports and upkeep, no config
+src/                   the syscli commands (PHP, on phpcli); no Windows logic
+installer/             setup.bat for a new machine
+tests/                 PHP tests of the commands, PowerShell tests of the scripts
+docs/                  this documentation
+.local/                git-ignored: secrets, per-machine overrides, generated files
+```
+
+| Area | Config | Script | Command |
+|---|---|---|---|
+| Windows settings | `config/windows.json` | `scripts/windows/run.ps1` | `syscli win` |
+| Environment variables | `config/env.json`, `.local/env.json` | `scripts/env/apply.ps1` | `syscli env` |
+| Local domains | `config/domains.json` | `scripts/domains/apply.ps1` | `syscli domains` |
+| Folder links | `config/links.json` | `scripts/links/apply.ps1` | `syscli links` |
+| Apps and CLI tools | `config/packages.json` | `scripts/packages/apply.ps1` | `syscli packages` |
+| App settings | `config/app-settings.json`, `config/app-settings/` | `scripts/app-settings/apply.ps1` | `syscli appsettings` |
+| Tools and repos | `config/tools.json`, `.local/tools.json` | `scripts/tools/run.ps1`, `setup/<tool>.ps1` | `syscli tools` |
+| Upkeep | none | `scripts/system/` | `syscli doctor`, `startup`, `docker` |
+
+In `src/`: `Syscli.php` lists the commands, `Command/` has one class per command (`ScriptActionCommand` is the base of those that hand an action to a script), and `PowerShellScriptRunner.php` starts a script with `-Name value` parameters.
 
 ## Rules every part follows
 
@@ -71,7 +77,7 @@ win_installer/setup.bat ──▶ setup-source.ps1 ──▶ the same PowerShell
 | `%ProgramData%\cx_syscli\page_files.log` | what the page file startup task did at each boot |
 | `.local\env.json` | secret environment variables |
 | `.local\tools.json` | your projects directory and tool answers |
-| `.local\windows_config.json` | per-machine Windows overrides |
+| `.local\windows.json` | per-machine Windows overrides |
 | `.local\domains\Caddyfile` | generated proxy config |
 | `%LOCALAPPDATA%\cx_syscli\app_settings_backup\` | app settings as they were before the first apply |
 
@@ -89,7 +95,7 @@ If you delete the backup files, `syscli win revert` has nothing to restore from.
 
 ```bash
 composer check
-powershell -NoProfile -ExecutionPolicy Bypass -File tests/windows_config.tests.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/scripts.tests.ps1
 ```
 
 `composer check` runs PHPStan at level max and the PHP tests. They record script calls instead of starting PowerShell, and edit config files in a temporary folder.

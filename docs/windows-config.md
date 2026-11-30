@@ -1,10 +1,10 @@
 # Windows settings
 
-Each Windows feature is one file in `windows_config/modules/`, switched on or off in `windows.config.json`.
+Each Windows feature is one file in `scripts/windows/modules/`, switched on or off in `config/windows.json`.
 
 Every module is described in [windows-modules.md](windows-modules.md).
 
-## windows.config.json
+## config/windows.json
 
 ```json
 {
@@ -26,7 +26,7 @@ Every entry must have a module file and every module file must have an entry; ot
 
 ## What apply does
 
-`windows.config.json` is the truth:
+`config/windows.json` is the truth:
 
 | Module state | What `syscli win apply` does |
 |---|---|
@@ -52,7 +52,7 @@ The output says how to get each one back.
 
 ## Per-machine overrides
 
-Create `.local/windows_config.json`, which is git-ignored. Each entry **replaces that whole module's entry** in `windows.config.json`:
+Create `.local/windows.json`, which is git-ignored. Each entry **replaces that whole module's entry** in `config/windows.json`:
 
 ```json
 {
@@ -65,7 +65,7 @@ Create `.local/windows_config.json`, which is git-ignored. Each entry **replaces
 }
 ```
 
-`syscli win enable` and `disable` edit the shared `windows.config.json`, not this file, and an override wins over them.
+`syscli win enable` and `disable` edit the shared `config/windows.json`, not this file, and an override wins over them.
 
 ## Taking effect
 
@@ -78,8 +78,8 @@ The end of the output tells you what's needed:
 
 ## Adding a module
 
-1. Create `windows_config/modules/<name>.ps1`.
-2. Add `"<name>": { "enabled": true }` to `windows.config.json`.
+1. Create `scripts/windows/modules/<name>.ps1`.
+2. Add `"<name>": { "enabled": true }` to `config/windows.json`.
 3. Check it: `syscli win plan only=<name>`
 
 For a registry-only feature, the whole file looks like this:

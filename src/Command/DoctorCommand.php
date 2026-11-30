@@ -22,6 +22,6 @@ final class DoctorCommand extends Command
 
     public function run(Input $input, Console $console): int
     {
-        return $this->scripts->run('system_config/doctor.ps1');
+        return $this->scripts->run('scripts/system/doctor.ps1');
     }
 }

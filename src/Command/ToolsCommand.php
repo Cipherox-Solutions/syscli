@@ -8,7 +8,7 @@ final class ToolsCommand extends ScriptActionCommand
 {
     public function summary(): string
     {
-        return 'Clone and set up tools from tools.config.json';
+        return 'Clone and set up tools from config/tools.json';
     }
 
     public function usage(): array
@@ -36,7 +36,7 @@ final class ToolsCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'tools_config/run.ps1';
+        return 'scripts/tools/run.ps1';
     }
 
     protected function passesOnly(): bool

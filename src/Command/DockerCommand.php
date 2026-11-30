@@ -21,7 +21,7 @@ final class DockerCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'system_config/docker_reclaim.ps1';
+        return 'scripts/system/docker_reclaim.ps1';
     }
 
     public function run(Input $input, Console $console): int

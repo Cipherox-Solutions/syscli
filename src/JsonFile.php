@@ -6,7 +6,7 @@ namespace Syscli;
 
 use RuntimeException;
 
-/** Reads and writes the *.config.json files, keeping the layout people edit by hand. */
+/** Reads and writes the config/*.json files, keeping the layout people edit by hand. */
 final class JsonFile
 {
     /** @return array<mixed> an empty array when the file does not exist */

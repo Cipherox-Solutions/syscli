@@ -19,8 +19,8 @@ final class SyscliTest extends TestCase
     protected function setUp(): void
     {
         $this->repositoryRoot = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'syscli_test_' . bin2hex(random_bytes(6));
-        mkdir($this->repositoryRoot);
-        file_put_contents($this->path('windows.config.json'), <<<'JSON'
+        mkdir($this->repositoryRoot . DIRECTORY_SEPARATOR . 'config', 0777, true);
+        file_put_contents($this->path('config/windows.json'), <<<'JSON'
             {
                 "modules": {
                     "page_file":     { "enabled": true, "drives": ["E"] },
@@ -29,11 +29,11 @@ final class SyscliTest extends TestCase
             }
 
             JSON);
-        file_put_contents($this->path('env.config.json'), json_encode([
+        file_put_contents($this->path('config/env.json'), json_encode([
             'user' => ['vars' => ['TEMP' => 'D:\\Temp'], 'path' => ['%APPDATA%\\npm']],
             'machine' => ['vars' => new \stdClass(), 'path' => []],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-        file_put_contents($this->path('domains.config.json'), '{ "domains": { "app.local": 8080 } }');
+        file_put_contents($this->path('config/domains.json'), '{ "domains": { "app.local": 8080 } }');
         $this->scripts = new RecordingScriptRunner();
         $this->terminal = ScriptedTerminal::nonInteractive();
     }
@@ -46,19 +46,19 @@ final class SyscliTest extends TestCase
     /** @return iterable<string, array{list<string>, string, array<string, string>}> */
     public static function scriptCalls(): iterable
     {
-        yield 'win default' => [['win'], 'windows_config/run.ps1', ['Action' => 'list']];
-        yield 'win plan only' => [['win', 'plan', 'only=page_file,telemetry_off'], 'windows_config/run.ps1', ['Action' => 'plan', 'Only' => 'page_file,telemetry_off']];
-        yield 'env plan' => [['env', 'plan'], 'env_config/apply.ps1', ['Action' => 'plan']];
-        yield 'domains apply' => [['domains', 'apply'], 'domains_config/apply.ps1', ['Action' => 'apply']];
-        yield 'tools install only' => [['tools', 'install', 'only=devtool'], 'tools_config/run.ps1', ['Action' => 'install', 'Only' => 'devtool']];
-        yield 'packages default' => [['packages'], 'packages_config/apply.ps1', ['Action' => 'plan']];
-        yield 'packages install one group' => [['packages', 'install', 'only=AI CLIs'], 'packages_config/apply.ps1', ['Action' => 'install', 'Only' => 'AI CLIs']];
-        yield 'appsettings default' => [['appsettings'], 'app_settings/apply.ps1', ['Action' => 'plan']];
-        yield 'links apply ignores only' => [['links', 'apply', 'only=x'], 'links_config/apply.ps1', ['Action' => 'apply']];
-        yield 'startup list' => [['startup'], 'system_config/startup.ps1', []];
-        yield 'startup disable' => [['startup', 'disable', 'OneDrive'], 'system_config/startup.ps1', ['Action' => 'disable', 'Name' => 'OneDrive']];
-        yield 'docker reclaim' => [['docker', 'reclaim'], 'system_config/docker_reclaim.ps1', []];
-        yield 'doctor' => [['doctor'], 'system_config/doctor.ps1', []];
+        yield 'win default' => [['win'], 'scripts/windows/run.ps1', ['Action' => 'list']];
+        yield 'win plan only' => [['win', 'plan', 'only=page_file,telemetry_off'], 'scripts/windows/run.ps1', ['Action' => 'plan', 'Only' => 'page_file,telemetry_off']];
+        yield 'env plan' => [['env', 'plan'], 'scripts/env/apply.ps1', ['Action' => 'plan']];
+        yield 'domains apply' => [['domains', 'apply'], 'scripts/domains/apply.ps1', ['Action' => 'apply']];
+        yield 'tools install only' => [['tools', 'install', 'only=devtool'], 'scripts/tools/run.ps1', ['Action' => 'install', 'Only' => 'devtool']];
+        yield 'packages default' => [['packages'], 'scripts/packages/apply.ps1', ['Action' => 'plan']];
+        yield 'packages install one group' => [['packages', 'install', 'only=AI CLIs'], 'scripts/packages/apply.ps1', ['Action' => 'install', 'Only' => 'AI CLIs']];
+        yield 'appsettings default' => [['appsettings'], 'scripts/app-settings/apply.ps1', ['Action' => 'plan']];
+        yield 'links apply ignores only' => [['links', 'apply', 'only=x'], 'scripts/links/apply.ps1', ['Action' => 'apply']];
+        yield 'startup list' => [['startup'], 'scripts/system/startup.ps1', []];
+        yield 'startup disable' => [['startup', 'disable', 'OneDrive'], 'scripts/system/startup.ps1', ['Action' => 'disable', 'Name' => 'OneDrive']];
+        yield 'docker reclaim' => [['docker', 'reclaim'], 'scripts/system/docker_reclaim.ps1', []];
+        yield 'doctor' => [['doctor'], 'scripts/system/doctor.ps1', []];
     }
 
     /**
@@ -96,18 +96,18 @@ final class SyscliTest extends TestCase
     {
         self::assertSame(0, $this->runSyscli('win', 'disable', 'page_file'));
 
-        $config = (string) file_get_contents($this->path('windows.config.json'));
+        $config = (string) file_get_contents($this->path('config/windows.json'));
         self::assertStringContainsString('"page_file":     { "enabled": false, "drives": ["E"] }', $config);
         self::assertStringContainsString('"telemetry_off": { "enabled": false }', $config);
-        self::assertSame([['script' => 'windows_config/run.ps1', 'parameters' => ['Action' => 'revert', 'Only' => 'page_file']]], $this->scripts->calls);
+        self::assertSame([['script' => 'scripts/windows/run.ps1', 'parameters' => ['Action' => 'revert', 'Only' => 'page_file']]], $this->scripts->calls);
     }
 
     public function testWinEnableOfAnUnknownModuleChangesNothing(): void
     {
-        $before = file_get_contents($this->path('windows.config.json'));
+        $before = file_get_contents($this->path('config/windows.json'));
 
         self::assertSame(Application::EXIT_USAGE, $this->runSyscli('win', 'enable', 'nope'));
-        self::assertSame($before, file_get_contents($this->path('windows.config.json')));
+        self::assertSame($before, file_get_contents($this->path('config/windows.json')));
         self::assertSame([], $this->scripts->calls);
     }
 
@@ -121,16 +121,16 @@ final class SyscliTest extends TestCase
     {
         self::assertSame(0, $this->runSyscli('env', 'set', 'PIP_CACHE_DIR=D:\\cache\\pip', 'scope=machine'));
 
-        self::assertSame(['PIP_CACHE_DIR' => 'D:\\cache\\pip'], $this->readJson('env.config.json')['machine']['vars'] ?? null);
-        self::assertSame(['TEMP' => 'D:\\Temp'], $this->readJson('env.config.json')['user']['vars'] ?? null);
-        self::assertSame([['script' => 'env_config/apply.ps1', 'parameters' => ['Action' => 'apply']]], $this->scripts->calls);
+        self::assertSame(['PIP_CACHE_DIR' => 'D:\\cache\\pip'], $this->readJson('config/env.json')['machine']['vars'] ?? null);
+        self::assertSame(['TEMP' => 'D:\\Temp'], $this->readJson('config/env.json')['user']['vars'] ?? null);
+        self::assertSame([['script' => 'scripts/env/apply.ps1', 'parameters' => ['Action' => 'apply']]], $this->scripts->calls);
     }
 
     public function testEnvSetSecretGoesToLocalAndListMasksIt(): void
     {
         self::assertSame(0, $this->runSyscli('env', 'set', 'API_TOKEN=abc123', '--secret'));
         self::assertSame(['user' => ['vars' => ['API_TOKEN' => 'abc123']]], $this->readJson('.local/env.json'));
-        self::assertSame(['TEMP' => 'D:\\Temp'], $this->readJson('env.config.json')['user']['vars'] ?? null);
+        self::assertSame(['TEMP' => 'D:\\Temp'], $this->readJson('config/env.json')['user']['vars'] ?? null);
 
         self::assertSame(0, $this->runSyscli('env', 'list'));
         self::assertStringContainsString("user  TEMP=D:\\Temp\nuser  PATH+ %APPDATA%\\npm\nuser  API_TOKEN=********\n", $this->terminal->output());
@@ -141,8 +141,8 @@ final class SyscliTest extends TestCase
     {
         self::assertSame(0, $this->runSyscli('env', 'unset', 'TEMP'));
 
-        self::assertStringContainsString('"vars": {}', (string) file_get_contents($this->path('env.config.json')));
-        self::assertSame([['script' => 'env_config/apply.ps1', 'parameters' => ['Action' => 'remove', 'Name' => 'TEMP', 'Scope' => 'user']]], $this->scripts->calls);
+        self::assertStringContainsString('"vars": {}', (string) file_get_contents($this->path('config/env.json')));
+        self::assertSame([['script' => 'scripts/env/apply.ps1', 'parameters' => ['Action' => 'remove', 'Name' => 'TEMP', 'Scope' => 'user']]], $this->scripts->calls);
     }
 
     public function testEnvSetWithoutVariablesIsAUsageError(): void
@@ -161,12 +161,12 @@ final class SyscliTest extends TestCase
     {
         self::assertSame(0, $this->runSyscli('domains', 'add', 'Board.Local', 'board:1111'));
         self::assertSame(0, $this->runSyscli('domains', 'add', 'api.local', '9000'));
-        self::assertSame(['domains' => ['app.local' => 8080, 'board.local' => 'board:1111', 'api.local' => 9000]], $this->readJson('domains.config.json'));
+        self::assertSame(['domains' => ['app.local' => 8080, 'board.local' => 'board:1111', 'api.local' => 9000]], $this->readJson('config/domains.json'));
 
         foreach (['app.local', 'board.local', 'api.local'] as $domain) {
             self::assertSame(0, $this->runSyscli('domains', 'remove', $domain));
         }
-        self::assertSame("{\n    \"domains\": {}\n}\n", file_get_contents($this->path('domains.config.json')));
+        self::assertSame("{\n    \"domains\": {}\n}\n", file_get_contents($this->path('config/domains.json')));
         self::assertCount(5, $this->scripts->calls);
     }
 
@@ -187,7 +187,7 @@ final class SyscliTest extends TestCase
         $this->terminal = new ScriptedTerminal(['10', '6', 'telemetry_off', null]);
 
         self::assertSame(0, $this->runSyscli());
-        self::assertSame([['script' => 'windows_config/run.ps1', 'parameters' => ['Action' => 'revert', 'Only' => 'telemetry_off']]], $this->scripts->calls);
+        self::assertSame([['script' => 'scripts/windows/run.ps1', 'parameters' => ['Action' => 'revert', 'Only' => 'telemetry_off']]], $this->scripts->calls);
     }
 
     public function testMenuAsksScopeAndSecretOnlyForTheEnvActionsThatUseThem(): void
@@ -196,8 +196,8 @@ final class SyscliTest extends TestCase
 
         self::assertSame(0, $this->runSyscli());
         self::assertFalse($this->terminal->hasUnreadInput());
-        self::assertSame(['CACHE' => 'D:\cache'], $this->readJson('env.config.json')['machine']['vars'] ?? null);
-        self::assertSame([['script' => 'env_config/apply.ps1', 'parameters' => ['Action' => 'apply']]], $this->scripts->calls);
+        self::assertSame(['CACHE' => 'D:\cache'], $this->readJson('config/env.json')['machine']['vars'] ?? null);
+        self::assertSame([['script' => 'scripts/env/apply.ps1', 'parameters' => ['Action' => 'apply']]], $this->scripts->calls);
     }
 
     private function runSyscli(string ...$arguments): int

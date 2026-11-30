@@ -2,7 +2,7 @@
 
 Keeps app settings in git, so a new machine gets them too.
 
-`app_settings.config.json` lists the files, and the copies live in `app_settings/files/`.
+`config/app-settings.json` lists the files, and the copies live in `config/app-settings/`.
 
 ```json
 {
@@ -51,6 +51,6 @@ Keep your copy of the repo private once it holds captured settings: they include
 
 ## Adding a file
 
-1. Add an entry to `app_settings.config.json`.
+1. Add an entry to `config/app-settings.json`.
 2. Run `syscli appsettings capture`.
-3. Commit the new file in `app_settings/files/`.
+3. Commit the new file in `config/app-settings/`.

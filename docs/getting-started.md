@@ -1,24 +1,24 @@
 # Getting started
 
-All config files are in the repo root, named `*.config.json`.
+All config files are in `config/`, one per area.
 
 ## What you need
 
 - Windows 11 (built and tested on Home, build 26200)
 - An administrator account: you approve UAC prompts along the way
 - Internet access
-- A GitHub sign-in, if a tool in `tools.config.json` clones a private repo
+- A GitHub sign-in, if a tool in `config/tools.json` clones a private repo
 
 ## Set up a new machine
 
 1. Clone this repo. Any folder works, but keep it there: `syscli` and the page file startup task point at it.
-2. Double-click `win_installer\setup.bat`.
+2. Double-click `installer\setup.bat`.
 3. Approve UAC. The installer asks a question before each step.
 
 To take every default without questions, run this from a terminal:
 
 ```bash
-win_installer\setup.bat -Yes
+installer\setup.bat -Yes
 ```
 
 `-Yes` skips anything that needs an answer from a person, such as your git identity and SSH key. Run the installer again without it to do those.
@@ -31,15 +31,15 @@ These values depend on the machine. The modules that use them are off in the exa
 
 | File | Value | Why |
 |---|---|---|
-| `windows.config.json` | `page_file.files`, `bitlocker_off_drives.drives` | drive letters and sizes |
-| `windows.config.json` | `wsl_limits.memory`, `wsl_limits.swap_file` | RAM, and a drive for the swap file |
-| `windows.config.json` | `docker_config.desktop.CustomWslDistroDir` | a drive with room for Docker's disk |
-| `env.config.json` | `TEMP`, `TMP`, cache folders | folders that exist on this machine |
-| `links.config.json` | every `to` | a drive with room |
-| `tools.config.json` | `workspace` | where your projects live |
-| `app_settings.config.json` | everything | settings overwrite the new machine's |
+| `config/windows.json` | `page_file.files`, `bitlocker_off_drives.drives` | drive letters and sizes |
+| `config/windows.json` | `wsl_limits.memory`, `wsl_limits.swap_file` | RAM, and a drive for the swap file |
+| `config/windows.json` | `docker_config.desktop.CustomWslDistroDir` | a drive with room for Docker's disk |
+| `config/env.json` | `TEMP`, `TMP`, cache folders | folders that exist on this machine |
+| `config/links.json` | every `to` | a drive with room |
+| `config/tools.json` | `workspace` | where your projects live |
+| `config/app-settings.json` | everything | settings overwrite the new machine's |
 
-To keep the shared config unchanged, put per-machine Windows values in `.local/windows_config.json`. See [windows-config.md](windows-config.md#per-machine-overrides).
+To keep the shared config unchanged, put per-machine Windows values in `.local/windows.json`. See [windows-config.md](windows-config.md#per-machine-overrides).
 
 ## First commands
 

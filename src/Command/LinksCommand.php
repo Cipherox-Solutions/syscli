@@ -8,7 +8,7 @@ final class LinksCommand extends ScriptActionCommand
 {
     public function summary(): string
     {
-        return 'Move folders off C: with junctions from links.config.json';
+        return 'Move folders off C: with junctions from config/links.json';
     }
 
     protected function actions(): array
@@ -26,6 +26,6 @@ final class LinksCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'links_config/apply.ps1';
+        return 'scripts/links/apply.ps1';
     }
 }

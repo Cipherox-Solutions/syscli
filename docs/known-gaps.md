@@ -4,7 +4,7 @@ What is not built, not tested or not managed. Remove a line when it's done.
 
 ## Not built
 
-- **One example tool:** `tools.config.json` ships with `local_domains` only; add your own repos.
+- **One example tool:** `config/tools.json` ships with `local_domains` only; add your own repos.
 - **CI for the PowerShell tests:** they need a Windows runner; CI runs the PHP checks only.
 - **Removing PATH entries from config:** entries can only be added.
 - **`cipherox/phpcli` is not on Packagist yet:** Composer fetches it from its public GitHub repo, listed in `composer.json`. GitHub limits anonymous API calls, so many installs in an hour can make Composer ask for a token.
@@ -14,9 +14,9 @@ What is not built, not tested or not managed. Remove a line when it's done.
 
 - `syscli packages install` for Chocolatey, npm, pip and VS Code entries; winget and Composer entries have installed for real
 - `syscli appsettings apply`; `capture` ran for real, `apply` only on scratch files
-- `tools_config/tools/local_domains.ps1` itself; the `domains apply` it calls is tested
+- `scripts/tools/setup/local_domains.ps1` itself; the `domains apply` it calls is tested
 - The yes/no prompts in `syscli tools setup` and the installer; tests use `-Yes`
-- `win_installer\setup.bat`, end to end
+- `installer\setup.bat`, end to end
 - `remove_edge`'s uninstall step, because Edge isn't on this machine; only its reinstall block was applied
 - `remove_onedrive`
 - `alternative_file_manager`

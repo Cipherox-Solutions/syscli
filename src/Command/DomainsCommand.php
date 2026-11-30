@@ -11,11 +11,11 @@ use Syscli\JsonFile;
 
 final class DomainsCommand extends ScriptActionCommand
 {
-    private const CONFIG_FILE = 'domains.config.json';
+    private const CONFIG_FILE = 'config/domains.json';
 
     public function summary(): string
     {
-        return 'Local domains to ports from domains.config.json';
+        return 'Local domains to ports from config/domains.json';
     }
 
     public function usage(): array
@@ -50,7 +50,7 @@ final class DomainsCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'domains_config/apply.ps1';
+        return 'scripts/domains/apply.ps1';
     }
 
     public function run(Input $input, Console $console): int

@@ -4,7 +4,7 @@ Moves big folders off a full drive. A junction stays at the old path, so program
 
 ## Config
 
-`links.config.json`:
+`config/links.json`:
 
 ```json
 {

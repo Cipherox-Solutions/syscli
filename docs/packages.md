@@ -1,6 +1,6 @@
 # Packages
 
-Every app and CLI tool to install on a machine is listed in `packages.config.json`.
+Every app and CLI tool to install on a machine is listed in `config/packages.json`.
 
 ```json
 {
@@ -53,7 +53,7 @@ The installer asks group by group using the same script.
 ## Adding a CLI tool
 
 1. Install it however you like.
-2. Add it to a group in `packages.config.json`.
+2. Add it to a group in `config/packages.json`.
 3. Check it: `syscli packages plan` should not list it.
 
 ## Order

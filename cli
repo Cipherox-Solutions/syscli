@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-// syscli's entry; syscli.bat runs it. win_installer\setup.bat installs the dependencies before the first call.
+// syscli's entry; syscli.bat runs it. installer\setup.bat installs the dependencies before the first call.
 $autoloadPath = __DIR__ . '/vendor/autoload.php';
 if (!is_file($autoloadPath)) {
-    fwrite(STDERR, 'syscli: the vendor folder is missing. Run win_installer\setup.bat, or: composer install --no-dev -d "' . __DIR__ . "\"\n");
+    fwrite(STDERR, 'syscli: the vendor folder is missing. Run installer\setup.bat, or: composer install --no-dev -d "' . __DIR__ . "\"\n");
     exit(1);
 }
 require $autoloadPath;

@@ -41,7 +41,7 @@ What the task did at each boot is in `C:\ProgramData\cx_syscli\page_files.log`:
 
 ## Changing sizes or drives
 
-1. Edit `page_file.files` in `windows.config.json`.
+1. Edit `page_file.files` in `config/windows.json`.
 2. Run `syscli win apply only=page_file`.
 3. Restart.
 

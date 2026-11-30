@@ -39,7 +39,7 @@ final class StartupCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'system_config/startup.ps1';
+        return 'scripts/system/startup.ps1';
     }
 
     public function run(Input $input, Console $console): int

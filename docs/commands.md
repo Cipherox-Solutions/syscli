@@ -17,8 +17,8 @@ Windows settings. Guide: [windows-config.md](windows-config.md).
 | `syscli win apply only=a,b` | applies the named modules, even if they are off in config | yes |
 | `syscli win revert` | restores original values for all modules | yes |
 | `syscli win revert only=a,b` | the same, for the named modules | yes |
-| `syscli win enable <module>` | sets `enabled: true` in `windows.config.json`, then applies that module | yes |
-| `syscli win disable <module>` | sets `enabled: false` in `windows.config.json`, then reverts that module | yes |
+| `syscli win enable <module>` | sets `enabled: true` in `config/windows.json`, then applies that module | yes |
+| `syscli win disable <module>` | sets `enabled: false` in `config/windows.json`, then reverts that module | yes |
 
 ## syscli env
 
@@ -29,7 +29,7 @@ Environment variables. Guide: [env.md](env.md).
 | `syscli env list` | configured variables; secrets are masked | no |
 | `syscli env plan` | what would change, by name | no |
 | `syscli env apply` | applies the config to Windows | if `machine` scope has content |
-| `syscli env set NAME=VALUE` | saves to `env.config.json` and applies | as above |
+| `syscli env set NAME=VALUE` | saves to `config/env.json` and applies | as above |
 | `syscli env set NAME=VALUE secret=y` | saves to `.local/env.json` and applies | as above |
 | `syscli env set NAME=VALUE scope=machine` | system-wide variable | yes |
 | `syscli env unset NAME` | removes from config and Windows | no |

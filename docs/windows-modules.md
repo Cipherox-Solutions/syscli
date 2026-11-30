@@ -1,8 +1,8 @@
 # Windows modules
 
-Each section is one file in `windows_config/modules/`. **Revert** says what `syscli win revert only=<name>` does.
+Each section is one file in `scripts/windows/modules/`. **Revert** says what `syscli win revert only=<name>` does.
 
-"On" or "off" is the state in the example `windows.config.json`. The modules that remove apps, decrypt drives or need values for one machine (drives, RAM, folders) ship off: check their settings, then turn them on with `syscli win enable <name>`. See each module file for the exact registry paths.
+"On" or "off" is the state in the example `config/windows.json`. The modules that remove apps, decrypt drives or need values for one machine (drives, RAM, folders) ship off: check their settings, then turn them on with `syscli win enable <name>`. See each module file for the exact registry paths.
 
 ## Search and keyboard
 

@@ -8,7 +8,7 @@ namespace Syscli;
 interface ScriptRunner
 {
     /**
-     * @param string $relativeScriptPath from the repository root, such as windows_config/run.ps1
+     * @param string $relativeScriptPath from the repository root, such as scripts/windows/run.ps1
      * @param array<string, string> $parameters passed as -Name value
      * @return int the script's exit code
      */

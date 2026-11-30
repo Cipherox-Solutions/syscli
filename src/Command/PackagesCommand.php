@@ -8,7 +8,7 @@ final class PackagesCommand extends ScriptActionCommand
 {
     public function summary(): string
     {
-        return 'Apps and CLI tools from packages.config.json';
+        return 'Apps and CLI tools from config/packages.json';
     }
 
     public function usage(): array
@@ -39,7 +39,7 @@ final class PackagesCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'packages_config/apply.ps1';
+        return 'scripts/packages/apply.ps1';
     }
 
     protected function passesOnly(): bool

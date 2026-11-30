@@ -9,7 +9,7 @@ The hosts file maps a name to an IP and knows nothing about ports. So two things
 1. **Hosts file:** sends `myapp.local` to `127.0.0.1`.
 2. **Proxy on port 80:** Caddy in Docker reads which name was requested and forwards it to the right place.
 
-Both are generated from `domains.config.json`.
+Both are generated from `config/domains.json`.
 
 ## Adding a domain
 
@@ -82,7 +82,7 @@ The proxy has `restart: unless-stopped`, a 64 MB limit (it uses about 13 MB), an
 
 | File | Purpose |
 |---|---|
-| `domains.config.json` | your domains |
-| `domains_config/apply.ps1` | the logic |
-| `domains_config/docker-compose.yml` | the proxy container |
+| `config/domains.json` | your domains |
+| `scripts/domains/apply.ps1` | the logic |
+| `scripts/domains/docker-compose.yml` | the proxy container |
 | `.local/domains/Caddyfile` | generated; don't edit it |

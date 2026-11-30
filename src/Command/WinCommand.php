@@ -12,11 +12,11 @@ use Syscli\JsonFile;
 
 final class WinCommand extends ScriptActionCommand
 {
-    private const CONFIG_FILE = 'windows.config.json';
+    private const CONFIG_FILE = 'config/windows.json';
 
     public function summary(): string
     {
-        return 'Windows settings from windows.config.json';
+        return 'Windows settings from config/windows.json';
     }
 
     public function usage(): array
@@ -24,10 +24,10 @@ final class WinCommand extends ScriptActionCommand
         return [
             'list' => 'modules and their on/off state',
             'plan [only=a,b]' => 'show what would change, changes nothing',
-            'apply [only=a,b]' => 'apply windows.config.json (enabled on, disabled reverted)',
+            'apply [only=a,b]' => 'apply config/windows.json (enabled on, disabled reverted)',
             'revert [only=a,b]' => 'restore the values from before cx_syscli',
-            'enable <module>' => 'turn a module on in windows.config.json and apply it',
-            'disable <module>' => 'turn a module off in windows.config.json and revert it',
+            'enable <module>' => 'turn a module on in config/windows.json and apply it',
+            'disable <module>' => 'turn a module off in config/windows.json and revert it',
         ];
     }
 
@@ -36,7 +36,7 @@ final class WinCommand extends ScriptActionCommand
         return [
             'list' => 'modules and their on/off state',
             'plan' => 'show what would change, changes nothing',
-            'apply' => 'apply windows.config.json',
+            'apply' => 'apply config/windows.json',
             'revert' => 'restore the values from before cx_syscli',
             'enable' => 'turn a module on and apply it',
             'disable' => 'turn a module off and revert it',
@@ -50,7 +50,7 @@ final class WinCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'windows_config/run.ps1';
+        return 'scripts/windows/run.ps1';
     }
 
     protected function passesOnly(): bool

@@ -50,7 +50,7 @@ DISM's Appx provider is denied on this machine (`0x80070005` in `C:\Windows\Logs
 
 ## "Could not create a restore point"
 
-System Protection may be off, or the drive may be short of space. Fix that, or set `restore_point` to `false` in `windows.config.json`.
+System Protection may be off, or the drive may be short of space. Fix that, or set `restore_point` to `false` in `config/windows.json`.
 
 ## An app removed by mistake
 

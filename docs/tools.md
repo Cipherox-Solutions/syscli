@@ -15,11 +15,11 @@ Your answers are saved in `.local/tools.json` and become the defaults next time.
 
 Runs `syscli domains apply`. See [domains.md](domains.md). Needs Docker running.
 
-Any other tool is an entry in `tools.config.json`, with an optional setup script.
+Any other tool is an entry in `config/tools.json`, with an optional setup script.
 
 ## Adding a repo
 
-For a repo that only needs cloning, an entry in `tools.config.json` is enough:
+For a repo that only needs cloning, an entry in `config/tools.json` is enough:
 
 ```json
 "my-app": {
@@ -42,7 +42,7 @@ For a repo that only needs cloning, an entry in `tools.config.json` is enough:
 
 ## Adding setup steps
 
-Add `tools_config/tools/<name>.ps1`. It runs after the clone:
+Add `scripts/tools/setup/<name>.ps1`. It runs after the clone:
 
 ```powershell
 # One line saying what it does
@@ -55,7 +55,7 @@ It must be safe to run again, and should `throw` on failure.
 
 ## Behaviour
 
-- **Order:** tools run in the order listed in `tools.config.json`, so list a requirement before what needs it.
+- **Order:** tools run in the order listed in `config/tools.json`, so list a requirement before what needs it.
 - **Requirements:** choosing a tool adds what it requires.
 - **Existing folders:** a clone of the same repo is left alone and **not pulled**. A folder with other content, or a clone of a different repo, stops that tool with an error.
 - **Failures:** one failed tool doesn't stop the others, and the exit code is 1.

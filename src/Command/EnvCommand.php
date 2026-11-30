@@ -12,12 +12,12 @@ use Syscli\JsonFile;
 
 final class EnvCommand extends ScriptActionCommand
 {
-    private const SHARED_CONFIG_FILE = 'env.config.json';
+    private const SHARED_CONFIG_FILE = 'config/env.json';
     private const SECRET_CONFIG_FILE = '.local/env.json';
 
     public function summary(): string
     {
-        return 'Environment variables from env.config.json';
+        return 'Environment variables from config/env.json';
     }
 
     public function usage(): array
@@ -49,7 +49,7 @@ final class EnvCommand extends ScriptActionCommand
 
     protected function script(): string
     {
-        return 'env_config/apply.ps1';
+        return 'scripts/env/apply.ps1';
     }
 
     public function arguments(): array
